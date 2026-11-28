@@ -1,5 +1,5 @@
 
-name: Build OverChess
+name: Build OverChess AutoDrawer
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ jobs:
       - name: Compile
         shell: cmd
         run: |
-          cl /nologo /EHsc /O2 /std:c++17 /DUNICODE /D_UNICODE /DWIN32 /D_WINDOWS autodrawer.cpp /link /SUBSYSTEM:WINDOWS gdiplus.lib comdlg32.lib gdi32.lib user32.lib /OUT:OverChess.exe
+          cl /nologo /EHsc /O2 /std:c++17 /DUNICODE /D_UNICODE autodrawer.cpp /link /SUBSYSTEM:WINDOWS gdiplus.lib comdlg32.lib gdi32.lib user32.lib /OUT:OverChess.exe
 
       - uses: actions/upload-artifact@v4
         with:
